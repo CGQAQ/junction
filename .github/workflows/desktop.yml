@@ -21,16 +21,16 @@ jobs:
         include:
           - platform: windows-x64
             runner: windows-2025
-            executable: win-unpacked/Junction.exe
+            executable: Junction.exe
           - platform: macos-arm64
             runner: macos-15
-            executable: mac-arm64/Junction.app/Contents/MacOS/Junction
+            executable: Junction.app/Contents/MacOS/Junction
           - platform: macos-x64
             runner: macos-15-intel
-            executable: mac/Junction.app/Contents/MacOS/Junction
+            executable: Junction.app/Contents/MacOS/Junction
           - platform: linux-x64
             runner: ubuntu-24.04
-            executable: linux-unpacked/junction-jj
+            executable: opt/Junction/junction-jj
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -52,27 +52,52 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends rpm fakeroot xvfb xauth openbox libgtk-3-0t64 libasound2t64 libgbm1 libnss3
+          sudo apt-get install -y --no-install-recommends rpm rpm2cpio cpio fakeroot xvfb xauth openbox libgtk-3-0t64 libasound2t64 libgbm1 libnss3
       - run: npm ci
       - run: npm test
       - run: npm run package
+      - name: Run the Windows installer in a temporary directory
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = Get-Item release/*-Setup.exe
+          $result = Start-Process -FilePath $setup.FullName -ArgumentList '/S', "/D=$env:RUNNER_TEMP\installed" -PassThru -Wait
+          if ($result.ExitCode -ne 0) { throw "Installation failed with code $($result.ExitCode)" }
+      - name: Mount and verify the macOS disk image
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil verify release/*.dmg
+          hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/installed" release/*.dmg
+          codesign --verify --deep --strict "$RUNNER_TEMP/installed/Junction.app"
+      - name: Extract both Linux packages and compare the app and bundled jj
+        if: runner.os == 'Linux'
+        run: |
+          dpkg-deb --info release/*.deb
+          rpm -qip release/*.rpm
+          dpkg-deb --extract release/*.deb "$RUNNER_TEMP/installed"
+          mkdir "$RUNNER_TEMP/rpm"
+          rpm2cpio release/*.rpm | (cd "$RUNNER_TEMP/rpm" && cpio -idm)
+          for tree in installed rpm; do
+            app="$RUNNER_TEMP/$tree/opt/Junction"
+            test -x "$app/junction-jj"
+            "$app/resources/tools/jj" version > "$RUNNER_TEMP/$tree.version"
+          done
+          cmp "$RUNNER_TEMP/installed.version" "$RUNNER_TEMP/rpm.version"
+          cmp "$RUNNER_TEMP/installed/opt/Junction/resources/app.asar" "$RUNNER_TEMP/rpm/opt/Junction/resources/app.asar"
       - name: Verify the packaged application
         shell: bash
         env:
-          JUNCTION_TEST_EXECUTABLE: ${{ github.workspace }}/release/${{ matrix.executable }}
+          JUNCTION_TEST_EXECUTABLE: ${{ runner.temp }}/installed/${{ matrix.executable }}
         run: |
           if [[ "$RUNNER_OS" == Linux ]]; then
-            dpkg-deb --info release/*.deb
-            rpm -qip release/*.rpm
-            ldd "$JUNCTION_TEST_EXECUTABLE"
             xvfb-run -a bash -c 'openbox & exec npx --no-install playwright test'
           else
-            if [[ "$RUNNER_OS" == macOS ]]; then
-              hdiutil verify release/*.dmg
-              codesign --verify --deep --strict "$(dirname "$JUNCTION_TEST_EXECUTABLE")/../.."
-            fi
             npx --no-install playwright test
           fi
+      - name: Unmount the disk image
+        if: always() && runner.os == 'macOS'
+        run: |
+          if [[ -d "$RUNNER_TEMP/installed/Junction.app" ]]; then hdiutil detach "$RUNNER_TEMP/installed"; fi
       - name: Stage native installers
         if: github.ref_type == 'tag'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

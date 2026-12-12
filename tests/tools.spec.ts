@@ -22,7 +22,7 @@ test('revset graph search, command discovery, terminal output and native confirm
     const query = page.getByLabel('Find command')
     await query.fill('jj status')
     await query.press('Enter')
-    await expect(page.locator('.command-help')).toContainText('Usage: jj status')
+    await expect(page.locator('.command-help')).toContainText(/Usage: jj(?:\.exe)? status/)
     // Use the real terminal. Substitute the OS confirmation only, refusing all
     // arguments except the two fixed, read-only commands exercised here.
     await app.evaluate(({ dialog }) => {
