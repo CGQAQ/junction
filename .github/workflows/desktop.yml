@@ -63,11 +63,14 @@ jobs:
           $setup = Get-Item release/*-Setup.exe
           $result = Start-Process -FilePath $setup.FullName -ArgumentList '/S', "/D=$env:RUNNER_TEMP\installed" -PassThru -Wait
           if ($result.ExitCode -ne 0) { throw "Installation failed with code $($result.ExitCode)" }
-      - name: Mount and verify the macOS disk image
+      - name: Verify and install the macOS disk image
         if: runner.os == 'macOS'
         run: |
           hdiutil verify release/*.dmg
-          hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/installed" release/*.dmg
+          hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/dmg" release/*.dmg
+          trap 'hdiutil detach "$RUNNER_TEMP/dmg"' EXIT
+          mkdir "$RUNNER_TEMP/installed"
+          ditto "$RUNNER_TEMP/dmg/Junction.app" "$RUNNER_TEMP/installed/Junction.app"
           codesign --verify --deep --strict "$RUNNER_TEMP/installed/Junction.app"
       - name: Extract both Linux packages and compare the app and bundled jj
         if: runner.os == 'Linux'
@@ -94,10 +97,6 @@ jobs:
           else
             npx --no-install playwright test
           fi
-      - name: Unmount the disk image
-        if: always() && runner.os == 'macOS'
-        run: |
-          if [[ -d "$RUNNER_TEMP/installed/Junction.app" ]]; then hdiutil detach "$RUNNER_TEMP/installed"; fi
       - name: Stage native installers
         if: github.ref_type == 'tag'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
