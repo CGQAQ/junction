@@ -7,7 +7,6 @@ test('inspect and change an isolated sample repository', async ({}, info) => {
   await inDesktop(info, async (page, app, profile) => {
     const button = (name: string) => page.getByRole('button', { name, exact: true })
     const dialog = page.getByRole('dialog')
-    await expect(page.getByText('orbit-web', { exact: true })).toBeVisible()
     await expect(page.getByText('Sample repository', { exact: true })).toBeVisible()
     await expect(page.locator('.patch')).toContainText('MIN_QUERY_LENGTH')
     await page.evaluate(() => document.fonts.ready)

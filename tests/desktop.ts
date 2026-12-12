@@ -29,6 +29,11 @@ export async function inDesktop(info: TestInfo, run: (page: Page, app: ElectronA
   try {
     expect(await app.evaluate(({ app }) => app.getPath('userData'))).toBe(profile)
     expect(await app.evaluate(({ app }) => app.isPackaged)).toBe(!!executablePath)
+    // A fresh profile builds the sample history with more than 30 jj calls.
+    // Wait for that first launch separately from ordinary UI interactions.
+    await expect(page.getByText('orbit-web', { exact: true })).toBeVisible({
+      timeout: process.env.CI ? 90_000 : 30_000,
+    })
     await run(page, app, profile)
     expect(errors).toEqual([])
   } catch (err) {
