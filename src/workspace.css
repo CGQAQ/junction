@@ -1,0 +1,219 @@
+/* Shared layout controls */
+.view-switch { display: flex; gap: 2px; padding: 3px; background: var(--hover); border-radius: 9px }
+.view-switch button { height: 28px; padding: 0 12px; color: var(--secondary); font-size: 12.5px; font-weight: 540 }
+.view-switch button[aria-pressed=true] { color: var(--text); background: var(--bg); box-shadow: 0 1px 3px #0c241b1a, 0 0 0 1px #20302909 }
+.view-switch button[aria-pressed=true] svg { color: var(--ink-accent) }
+.view-switch button:hover:not([aria-pressed=true]) { color: var(--ink-accent) }
+.view-switch .lucide { width: 15px; height: 15px }
+.toolbar .search { margin-left: auto; margin-right: auto }
+.toolbar .tools { margin-left: 0 }
+.toolbar > .icon-btn { color: var(--muted) !important }
+.classic .sidebar-body { padding-top: 22px }
+.table-view .grip { position: absolute; right: 44px; opacity: .45 }
+.table-view .change:hover .grip { opacity: 1 }
+
+/* Workspace files and bookmarks */
+.workspace aside { background: var(--subtle); padding-bottom: 0 }
+.workspace-files { flex: none; max-height: calc(100% - 242px); min-height: 0; display: flex; flex-direction: column }
+.section-title, .stack-head { display: flex; align-items: center; gap: 8px; flex: none; height: 51px; border-bottom: 1px solid var(--border); padding: 0 17px }
+.section-title h2, .stack-head h2 { font-size: 14px; letter-spacing: -.28px; font-weight: 640 }
+.section-title .hash { color: var(--muted); font-size: 11.5px }
+.workspace-files .file-group { padding-bottom: 15px }
+.workspace-files .empty { flex: none; padding: 26px 10px 34px; font-size: 12px }
+.file-caption { margin: 18px 9px 0; gap: 7px }
+.file-caption .count { height: 17px; min-width: 17px; padding: 0 4px; font-size: 10.5px; letter-spacing: 0 }
+.picked-count { margin-left: auto; color: var(--ink-accent); font-size: 11px; text-transform: none; letter-spacing: 0 }
+.file-label { display: flex; min-width: 0; overflow: hidden; align-items: baseline; gap: 8px }
+.workspace-files .file-list { padding: 9px 11px 7px }
+.workspace-files .file-list button { font-size: 13px; padding: 0 10px 0 6px; height: 52px; margin-bottom: 2px; gap: 9px; border-radius: 8px; border: 1px solid transparent }
+.workspace-files .file-list button[aria-pressed=true] { background: var(--nav); border-color: color-mix(in srgb,var(--ink-accent) 13%,transparent) }
+.workspace-files .file-label { flex-direction: column; gap: 3px; align-items: stretch }
+.workspace-files .file-name { font-weight: 550 }
+.workspace-files .folder { font-size: 11.5px; color: var(--muted) }
+.file-status { border-radius: 4px; line-height: 18px; width: 18px; flex: none; text-align: center; font-size: 11px; background: color-mix(in srgb, currentColor 9%, transparent) }
+.split-zone {
+  align-self: stretch;
+  border: 1px dashed color-mix(in srgb,var(--muted) 52%,transparent);
+  color: var(--secondary);
+  font-size: 12px;
+  margin: 1px 14px 6px;
+  height: 39px;
+  font-weight: 500;
+  flex: none;
+  border-radius: 8px;
+}
+.split-zone:enabled:hover { color: var(--ink-accent); border-color: var(--ink-accent); background: var(--selected) }
+.files .split-zone { height: 32px; margin-bottom: 12px }
+.files .file-list button { gap: 6px; padding-left: 3px }
+.files .file-list .file-name { min-width: 95px }
+.files .file-list .folder { min-width: 0 }
+.workspace .sidebar-body { flex: 1; padding-inline: 12px; min-height: 0; border-top: 1px solid var(--border) }
+.workspace .marks { margin: 11px 0 5px; padding-left: 7px }
+.mark .nav { height: 34px; padding-left: 7px; gap: 8px; font-size: 13px; font-weight: 480 }
+.mark .nav svg.grip, .file-list svg.grip { width: 14px !important; height: 14px !important; margin-right: -3px }
+.fix { color: light-dark(#ad660b, #ffc66b) }
+.guide-btn { height: 34px; padding: 0 9px; flex: none; margin: 8px 12px; color: var(--secondary); font-size: 12.5px; gap: 10px }
+.guide-btn kbd { width: 18px; border-radius: 4px; text-align: center; font-size: 12px; line-height: 16px; border: 1px solid var(--stroke) }
+.workspace .utilities { display: flex; align-items: center; gap: 3px; border-top: 1px solid var(--border); padding: 8px 12px }
+.workspace .utilities .nav { padding-inline: 8px; margin: 0; font-size: 12.5px }
+
+/* The graph stays beside the inspector while files and hunks are moved. */
+.workspace main { flex-direction: row }
+.stack-view { flex: 0 0 clamp(368px, 32.4vw, 560px); display: flex; flex-direction: column; background: var(--sidebar); border-right: 1px solid var(--border); min-width: 0 }
+.stack-view:not(:has(~ .inspector)) { flex: 1 }
+.stack-head { padding: 0 12px 0 16px; background: var(--subtle); gap: 8px }
+.stack-head > svg { color: var(--secondary) }
+.filter-btn { height: 28px; gap: 5px; padding-inline: 8px; font-weight: 490; color: var(--secondary); font-size: 12px }
+.filter-btn.active { color: var(--ink-accent); background: var(--nav) }
+.stack-view .history { padding: 9px 12px 10px 2px; scroll-padding: 10px 0 }
+.stack-view .log { display: block; min-width: 0 }
+.stack-view .log-row { display: flex; height: 84px; box-shadow: none; background: transparent; position: relative; min-width: calc(var(--lane) + 230px) }
+.stack-view .change {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  height: 75px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 13px 0 30px;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 1px 2px #142b2108;
+}
+.stack-view .change:hover { border-color: color-mix(in srgb, var(--muted) 48%, var(--border)); box-shadow: 0 2px 5px #142b2110; background: var(--bg) }
+.stack-view .selected .change { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 2px 7px #087c7010; background: var(--selected) }
+.stack-view .change .grip { position: absolute; left: 8px; top: 50%; transform: translateY(-50%) }
+.stack-view .row-menu { position: absolute; right: 6px; top: 12px; opacity: .8; height: 25px; width: 25px }
+.stack-view .subject { font-size: 13.25px; line-height: 20px; letter-spacing: -.16px; font-weight: 570; padding-right: 17px }
+.stack-view .card-meta { display: flex; align-items: center; gap: 9px; height: 20px }
+.stack-view .hash { font-size: 11.25px; font-weight: 440 }
+.stack-view .author { padding: 0; flex: 0 1 auto; font-size: 11.25px; min-width: 20px; gap: 6px }
+.card-meta:has(.badge) .author .ellipsis { display: none }
+.card-meta .hash { flex: none }
+.stack-view .avatar { width: 20px; height: 20px; font-size: 8.75px }
+.stack-view .badge { max-width: 37%; font-size: 10.75px; line-height: 14px }
+.stack-view time { font-size: 11.25px; white-space: nowrap }
+.workspace .inspector { border-top: 0; min-width: 0 }
+.workspace .inspector-head { height: 51px; padding: 0 13px 0 17px }
+.workspace .file-head { background: var(--subtle); height: 47px }
+.workspace .patch { font-size: 12.25px; line-height: 23px }
+.workspace .line-number { min-width: 4.25ch }
+.workspace .sign { min-width: 23px }
+.workspace .details > div { flex-wrap: wrap }
+.workspace .details code { margin-left: 0 }
+.workspace .details .detail-author { gap: 7px }
+.hunk { position: relative }
+.hunk[data-pick] { user-select: none; min-height: 29px; align-items: center }
+.hunk[data-pick] .grip { position: absolute; left: 12px; color: var(--hunk-text); opacity: .85 }
+.hunk[data-pick]:hover { color: var(--ink-accent); background: var(--nav) }
+.pair .hunk[data-pick] .grip { left: 6px }
+
+/* Only active drag targets paint drop feedback. */
+.grip { color: var(--tertiary); opacity: .64; flex-shrink: 0 }
+[data-pick] { cursor: grab; touch-action: none }
+[data-pick]:hover > .grip { color: var(--ink-accent); opacity: 1 }
+body[data-drag], body[data-drag] * { cursor: grabbing !important; user-select: none !important }
+[data-lifted=true] { opacity: .42 }
+body[data-drag] .row-menu { opacity: 0 }
+body[data-drag]:not([data-drag="bookmark"]) .log-row[data-locked] { opacity: .53 }
+body:is([data-drag="files"], [data-drag="hunk"]) .split-zone { background: var(--selected); border-color: var(--accent); color: var(--ink-accent) }
+.stack-view .log-row[data-hover="center"] .change,
+.table-view .log-row[data-hover="center"],
+.mark[data-hover="center"], .split-zone[data-hover="center"] {
+  outline: 2px solid var(--ink-accent);
+  outline-offset: -2px;
+  background: var(--nav) !important;
+  border-radius: 8px;
+}
+.log-row[data-hover="above"]::before, .log-row[data-hover="below"]::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  top: -1.5px;
+  left: var(--lane);
+  right: 0;
+  border-radius: 4px;
+  height: 3px;
+  background: var(--ink-accent);
+  z-index: 2;
+  box-shadow: 0 0 0 2px var(--selected);
+}
+.log-row[data-hover="below"]::before { top: auto; bottom: -1.5px }
+.log-row[data-hover="above"]::after, .log-row[data-hover="below"]::after {
+  content: ''; pointer-events: none; position: absolute; z-index: 3; top: -5px; left: var(--lane); width: 10px; height: 10px; border-radius: 100%; background: var(--ink-accent)
+}
+.log-row[data-hover="below"]::after { top: auto; bottom: -5px }
+.drag-preview {
+  visibility: hidden;
+  position: fixed;
+  left: 0;
+  top: 0;
+  max-width: 292px;
+  pointer-events: none;
+  z-index: 50;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 8px 25px #0a2e282d, 0 1px 4px #142b2118;
+  padding: 5px;
+}
+.drag-preview > div { display: flex; align-items: center; gap: 7px; padding: 6px 9px 10px 6px }
+.drag-preview b { font-size: 12.5px; font-weight: 560 }
+.drag-preview > span, .drag-preview small { display: block; color: var(--secondary); font-size: 11.75px; font-weight: 510; padding: 6px 10px; background: var(--hover); border-radius: 6px }
+.drag-preview small { background: transparent; color: var(--muted) }
+.drag-preview .permitted { color: white; background: var(--accent) }
+.toast { background: #172a27; white-space: nowrap }
+.toast button { color: #86e7ce; padding: 3px 6px }
+.toast button:hover:enabled { background: #ffffff19 }
+.split-files { padding: 0 10px; font: 12px/1.85 var(--mono); max-height: 120px; overflow-wrap: anywhere; list-style: none }
+.target.destination { margin-top: 5px }
+.gesture-guide > div { display: grid; align-items: center; grid-template-columns: 26px 110px 27px 1fr; padding: 12px 0; border-bottom: 1px solid var(--soft); font-weight: 560 }
+.gesture-guide svg { color: var(--ink-accent) }
+.gesture-guide span { font-weight: 440; color: var(--secondary) }
+
+@media (max-width: 1230px) {
+  .workspace .inspector-head { gap: 5px; padding-inline: 12px 7px }
+  .workspace .inspector-head .tab { margin-right: 7px }
+  .workspace .inspector-head .divider { display: none }
+  .workspace .inspector-head .small { padding-inline: 7px }
+  .workspace .file-head { gap: 4px; padding: 0 10px }
+  .workspace .patch { font-size: 11.5px }
+  .stack-view { flex-basis: 350px }
+  .toolbar { gap: 10px }
+  .toolbar .tools { gap: 5px }
+  .win32 .view-switch button span { display: none }
+}
+@media (max-width: 1060px) {
+  .workspace main { flex-direction: column }
+  .stack-view { flex: 0 0 48%; min-height: 0; border-right: 0; border-bottom: 1px solid var(--stroke) }
+  .stack-view .history { padding: 1px 10px 5px 2px }
+  .stack-head { height: 39px }
+  .view-switch button span { display: none }
+  .view-switch button { padding-inline: 9px }
+  .win32 .toolbar .search { min-width: 62px }
+  .win32 .tools .divider { display: none }
+}
+@media (max-height: 760px) {
+  .workspace-files { max-height: calc(100% - 203px) }
+  .workspace-files .file-list button { height: 43px }
+  .workspace-files .file-caption { margin-top: 11px }
+  .workspace-files .file-list { padding-block: 6px }
+  .workspace-files .split-zone { height: 29px; margin-block: 0 }
+  .workspace-files .file-list .folder { font-size: 10.5px }
+  .workspace .marks { margin-top: 1px }
+  .workspace .mark .nav { height: 26px }
+  .workspace .guide-btn { margin-block: 0 }
+  .workspace .utilities { padding-block: 4px }
+}
+
+@media (max-width: 1190px) {
+  .darwin .top-left { padding-inline: 85px 6px }
+  .repo-name small { font-size: 10px }
+  .top-left .switcher { gap: 6px; padding-inline: 3px }
+  .top-left .logo { width: 27px; height: 27px }
+  .stack-view time { flex: none }
+}

@@ -1,0 +1,24 @@
+dialog:has(.network) { width: min(520px, 95vw); max-height: 92vh; overflow: auto }
+.network fieldset { border: none; padding: 0; margin: 0; min-width: 0 }
+.network .error { color: var(--negative); white-space: pre-wrap }
+.network-pair { display: grid; gap: 12px; grid-template-columns: 2fr 1fr }
+.network-picker { display: flex; align-items: center; gap: 6px }
+.network-picker select { font: inherit; color: var(--text); border: 1px solid var(--stroke); border-radius: 7px; padding: 7px 8px; background: var(--bg); cursor: pointer }
+.network-picker .grow { font-weight: 570 }
+.network-endpoint { color: var(--secondary); overflow-wrap: anywhere; margin: 9px 0 16px; font-size: 12.5px; user-select: text }
+.network-tabs { display: flex; margin: 16px 0; gap: 3px; padding: 3px; background: var(--sidebar); border-radius: 8px }
+.network-tabs button { flex: 1; height: 32px; color: var(--secondary) }
+.network-tabs button[aria-pressed=true] { background: var(--bg); color: var(--ink-accent); box-shadow: 0 1px 4px #18282021 }
+.network-list { margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; max-height: min(26vh, 216px) }
+.network-list p { padding: 22px 12px; text-align: center; margin: 0; color: var(--muted) }
+.network-list .network-row { padding: 7px 10px; display: flex; align-items: center; gap: 9px; min-height: 39px; font-weight: 470; margin: 0 }
+.network-row + .network-row { border-top: 1px solid var(--soft) }
+.network-row svg { color: var(--muted) }
+.network-row .btn { min-width: 78px }
+.network-row input { accent-color: var(--accent); width: 15px; height: 15px }
+.network-row code { font-size: 12px }
+.network-list label { cursor: pointer }
+.network-list label:hover { background: var(--subtle) }
+.network-filter { border: 1px solid var(--stroke); border-radius: 7px; width: 100%; padding: 8px; margin-top: 10px }
+.network-list:empty::after { content: 'No matches'; display: block; color: var(--muted); text-align: center; padding: 16px }
+.network-output { user-select: text; white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; border-radius: 7px; margin: 12px 0 0; max-height: 135px; font: 12px/1.6 var(--mono); background: var(--sidebar); color: var(--secondary) }

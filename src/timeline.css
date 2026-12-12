@@ -1,0 +1,57 @@
+dialog:has(.timeline) { width: min(968px, 95vw) }
+dialog:has(.timeline) > section { padding: 0 }
+dialog:has(.timeline) > section > header { margin: 0; padding: 14px 21px }
+.timeline {
+  display: grid;
+  grid-template-columns: minmax(265px, 34%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: min(690px, 79vh);
+  border-top: 1px solid var(--border);
+}
+.tl-sidebar, .tl-details { display: flex; flex-direction: column; min-height: 0 }
+.tl-sidebar { background: var(--sidebar); border-right: 1px solid var(--border) }
+.tl-search, .tl-options, .tl-info > div, .tl-actions, .timeline label { display: flex; align-items: center; gap: 7px }
+.tl-search { margin: 12px; padding: 2px 4px 2px 10px; color: var(--muted); background: var(--bg); border: 1px solid var(--stroke); border-radius: 7px }
+.tl-search:focus-within { border-color: var(--ink-accent) }
+.tl-search input { flex: 1; min-width: 0; color: var(--text) }
+.tl-list { padding: 0 7px 8px }
+.tl-entry { display: block; width: 100%; padding: 11px 10px; text-align: left; font-weight: 470; font-size: 12.5px }
+.tl-entry[aria-pressed=true] { background: var(--nav) }
+.tl-entry > span:first-child { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 11.5px }
+.tl-entry > span:last-child { display: block }
+.tl-entry b { color: var(--ink-accent); font-size: 10px; font-weight: 600 }
+.timeline time { margin-left: auto; color: var(--muted); font-size: 11px }
+.tl-list .plain { width: 100%; margin-top: 6px }
+.tl-info { padding: 14px 18px 8px; color: var(--secondary); user-select: text }
+.tl-info strong { display: block; max-height: 9vh; font-size: 14px; color: var(--text); margin: 5px 0; font-weight: 560; white-space: pre-wrap; overflow-wrap: anywhere }
+.tl-info small { display: block; font-size: 12px }
+.tl-info > div { font-size: 12px }
+.tl-info .icon-btn { width: 20px; height: 20px }
+.tl-options { gap: 15px; padding: 6px 18px 14px }
+.tl-options select { min-width: 0; flex: 1; border-radius: 6px; padding: 6px; background: var(--bg); color: var(--text); border: 1px solid var(--stroke); font: inherit; font-size: 12.5px }
+.timeline label { margin: 0; font-size: 12px; font-weight: 480; color: var(--secondary) }
+.timeline input[type=checkbox] { width: 14px; height: 14px; padding: 0; margin: 0; accent-color: var(--accent) }
+.tl-details { overflow: auto }
+.tl-details > .empty { min-height: 70px }
+.tl-patch {
+  flex: 1 0 80px;
+  background: var(--subtle);
+  border-block: 1px solid var(--border);
+  color: var(--code);
+  font: 12px/1.7 var(--mono);
+  user-select: text;
+  padding-block: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tl-patch > div { padding-inline: 18px }
+.tl-patch .plus { background: var(--green-bg); color: var(--positive) }
+.tl-patch .minus { background: var(--red-bg); color: var(--negative) }
+.tl-patch .heading { background: var(--hunk); color: var(--hunk-text); font-weight: 550 }
+.tl-actions { justify-content: flex-end; padding: 13px 18px }
+.tl-integrate { color: var(--muted); font-size: 11.5px; margin: -3px 18px 13px auto; padding: 2px }
+.tl-confirm { padding: 14px 18px }
+.tl-confirm strong { font-weight: 620 }
+.tl-confirm p { font-size: 12.5px; margin: 6px 0 12px }
+.tl-confirm .tl-actions { padding: 12px 0 0 }
+.timeline .error { margin: 12px 18px }

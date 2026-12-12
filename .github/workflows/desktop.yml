@@ -1,0 +1,89 @@
+name: Desktop checks
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-x64
+            runner: windows-2025
+            executable: win-unpacked/Junction.exe
+          - platform: macos-arm64
+            runner: macos-15
+            executable: mac-arm64/Junction.app/Contents/MacOS/Junction
+          - platform: macos-x64
+            runner: macos-15-intel
+            executable: mac/Junction.app/Contents/MacOS/Junction
+          - platform: linux-x64
+            runner: ubuntu-24.04
+            executable: linux-unpacked/junction-jj
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check the native build and release version
+        shell: bash
+        env:
+          TARGET: ${{ matrix.platform }}
+        run: |
+          test "${TARGET##*-}" = "$(node -p process.arch)"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          fi
+      - name: Install Linux build and test tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rpm fakeroot xvfb xauth openbox libgtk-3-0t64 libasound2t64 libgbm1 libnss3
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+      - name: Verify the packaged application
+        shell: bash
+        env:
+          JUNCTION_TEST_EXECUTABLE: ${{ github.workspace }}/release/${{ matrix.executable }}
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            dpkg-deb --info release/*.deb
+            rpm -qip release/*.rpm
+            ldd "$JUNCTION_TEST_EXECUTABLE"
+            xvfb-run -a bash -c 'openbox & exec npx --no-install playwright test'
+          else
+            if [[ "$RUNNER_OS" == macOS ]]; then
+              hdiutil verify release/*.dmg
+              codesign --verify --deep --strict "$(dirname "$JUNCTION_TEST_EXECUTABLE")/../.."
+            fi
+            npx --no-install playwright test
+          fi
+      - name: Stage native installers
+        if: github.ref_type == 'tag'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: junction-${{ matrix.platform }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.deb
+            release/*.rpm
+          retention-days: 3
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true

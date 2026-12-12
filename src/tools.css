@@ -1,0 +1,75 @@
+/* Keep global tools and both search modes available at the minimum size. */
+.toolbar .tools { gap: 4px }
+.toolbar .search { position: relative; flex: 1 1 300px; max-width: 450px; min-width: 90px }
+.search.revset { border-color: var(--accent); background: var(--selected); color: var(--ink-accent) }
+.search.revset input { font-family: var(--mono) }
+.suggestions { position: absolute; z-index: 15; inset: calc(100% + 8px) -2px auto auto; min-width: 275px; width: 100%; background: var(--bg); box-shadow: var(--shadow); padding: 5px; border-radius: 10px; border: 1px solid var(--border) }
+.suggestions .caption { margin: 8px 10px 5px; display: flex }
+.suggestions button { padding: 7px 10px; width: 100%; font: 12px var(--mono); justify-content: flex-start; overflow: hidden }
+.suggestions button[aria-pressed=true], .palette-list button[aria-selected=true] { color: var(--ink-accent); background: var(--selected) }
+dialog:has(.palette) { width: 620px }
+.palette-search, .palette-footer, .selection-note, .managed, .runner-tools, .command-field, .line-count { display: flex; align-items: center; gap: 10px }
+.palette-footer, .selection-note, .managed small, .runner-tools .dim { color: var(--muted); font-size: 12px; font-weight: 440 }
+.palette-search { background: var(--subtle); padding: 11px; border: 1px solid var(--stroke); border-radius: 8px; color: var(--secondary) }
+.palette-search:focus-within { border-color: var(--ink-accent) }
+.palette-search input { color: var(--text); flex: 1; font-size: 14px }
+.selection-note { padding: 12px 4px 4px }
+.palette-list { height: min(420px, 48vh); margin: 8px -6px }
+.palette-list button { padding: 10px; gap: 12px; justify-content: flex-start; width: 100%; height: 38px; font-size: 13px }
+.palette-list button:hover { background: var(--hover) }
+.palette-list button svg { color: var(--ink-accent); width: 15px }
+.palette-list button span { max-width: 65%; flex: none }
+.palette-list small { color: var(--muted); margin-left: auto; font-size: 12px; font-weight: 430 }
+.palette-footer { border-top: 1px solid var(--border); padding-top: 13px }
+.cli-name, .runner input, .manager textarea { font-family: var(--mono) }
+dialog:has(.runner) { width: min(1020px, 94vw) }
+.runner-tools { margin: 12px 0 0 }
+.runner .runner-tools { justify-content: space-between }
+.command-field input { min-width: 0; flex: 1 }
+.command-help, .terminal-host { height: clamp(160px, 48vh, calc(100vh - 345px)); padding: 14px; margin: 12px 0; border-radius: 8px; user-select: text }
+.command-help { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sidebar); color: var(--secondary); font: 12.5px/1.6 var(--mono) }
+.terminal-host { background: #161f1c; overflow: hidden }
+.terminal-host .xterm { height: 100% }
+.terminal-host textarea { min-height: 0; padding: 0 }
+.bisect-fields { display: grid; grid-template-columns: 1fr 2fr; gap: 12px }
+.bisect-fields label { margin: 0 }
+.bisect-fields input { margin-top: 7px }
+dialog:has(.manager) { width: 545px }
+.managed-list { max-height: 28vh; margin-top: 12px }
+.managed { padding: 10px 0; border-bottom: 1px solid var(--border) }
+.managed b { font-size: 13px; font-weight: 550; overflow-wrap: anywhere }
+.managed small { display: block; margin-top: 4px }
+.managed > svg { color: var(--ink-accent) }
+.manager select, .manager input { max-width: 100% }
+dialog label.choice { display: flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 460 }
+.choice input, .line-pick input { accent-color: var(--accent); flex: none; width: 15px; height: 15px; padding: 0; margin: 0 }
+.extra-parents { margin-top: 15px }
+.extra-parents summary { cursor: pointer; color: var(--ink-accent); font-weight: 500 }
+.extra-parents .scroll { max-height: 126px }
+.extra-parents .choice { margin: 10px 0 }
+.line-count { justify-content: space-between; margin-bottom: 5px }
+.line-count code { font-size: 12px; overflow-wrap: anywhere }
+dialog:has(.line-pick) { width: 690px }
+.line-pick { max-height: 25vh; border-radius: 6px }
+.line-pick label { display: flex; margin: 0; gap: 12px; font: 12px/1.6 var(--mono); padding: 5px 10px; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; align-items: baseline }
+.line-pick .add { background: var(--green-bg) }
+.line-pick .del { background: var(--red-bg) }
+.line-pick label:has(input:not(:checked)) { background: var(--subtle); color: var(--muted) }
+.resolve-btn { color: var(--negative) }
+@media (max-width: 1320px) {
+  .toolbar { gap: 10px }
+  .toolbar .tools .plain span, .win32 .toolbar .tools .primary span, .resolve-btn span { display: none }
+}
+@media (max-width: 1190px) {
+  .toolbar .view-switch button span { display: none }
+  .toolbar .tools { gap: 2px }
+  .win32 .toolbar .search { min-width: 52px }
+}
+@media (max-width: 1020px) {
+  .toolbar .tools .primary span, .toolbar .tools .divider { display: none }
+  .toolbar .tools .primary { padding: 0 7px }
+  .toolbar { gap: 6px; padding-inline: 8px }
+  .win32 .toolbar .tools { gap: 0 }
+  .win32 .toolbar .tools button { width: 24px; padding: 0 }
+  .win32 .toolbar .view-switch button { padding-inline: 4px }
+}

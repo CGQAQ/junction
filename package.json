@@ -1,0 +1,169 @@
+{
+  "name": "junction-jj",
+  "productName": "Junction",
+  "version": "0.2.0",
+  "description": "A cross-platform desktop GUI for Jujutsu (jj) with drag-and-drop history editing",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CGQAQ/junction.git"
+  },
+  "private": true,
+  "type": "module",
+  "main": "dist/desktop/main.cjs",
+  "scripts": {
+    "setup": "node scripts/setup-jj.mjs",
+    "dev": "npm run setup && node scripts/dev.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/desktop.mjs",
+    "start": "npm run setup && npm run build && electron .",
+    "test": "npm run setup && node --experimental-strip-types --test tests/*.test.ts",
+    "test:app": "npm run setup && install-electron && npm run build && playwright test",
+    "package": "npm run setup && install-electron && npm run build && electron-builder --publish never"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.1",
+    "lucide-react": "^1.91.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  },
+  "build": {
+    "appId": "dev.junction.jj",
+    "asar": true,
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "!node_modules/node-pty/{src,deps,third_party,scripts}/**/*",
+      "!node_modules/node-pty/prebuilds/!(${platform}-${arch})/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "licenses/junction.txt"
+      },
+      {
+        "from": "node_modules/@xterm/xterm/LICENSE",
+        "to": "licenses/xterm.txt"
+      },
+      {
+        "from": "node_modules/@xterm/addon-fit/LICENSE",
+        "to": "licenses/xterm-addon-fit.txt"
+      },
+      {
+        "from": "node_modules/node-pty/LICENSE",
+        "to": "licenses/node-pty.txt"
+      },
+      {
+        "from": ".tools",
+        "to": "tools",
+        "filter": [
+          "jj",
+          "jj.exe",
+          "LICENSE"
+        ]
+      },
+      {
+        "from": "node_modules/@fontsource-variable/inter/LICENSE",
+        "to": "licenses/inter.txt"
+      },
+      {
+        "from": "node_modules/@fontsource-variable/jetbrains-mono/LICENSE",
+        "to": "licenses/jetbrains-mono.txt"
+      },
+      {
+        "from": "node_modules/react/LICENSE",
+        "to": "licenses/react.txt"
+      },
+      {
+        "from": "node_modules/react-dom/LICENSE",
+        "to": "licenses/react-dom.txt"
+      },
+      {
+        "from": "node_modules/scheduler/LICENSE",
+        "to": "licenses/scheduler.txt"
+      },
+      {
+        "from": "node_modules/lucide-react/LICENSE",
+        "to": "licenses/lucide-react.txt"
+      },
+      {
+        "from": "node_modules/electron/LICENSE",
+        "to": "licenses/electron.txt"
+      }
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.developer-tools",
+      "binaries": [
+        "Contents/Resources/tools/jj"
+      ],
+      "identity": "-",
+      "artifactName": "Junction-${version}-macOS-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "rpm"
+      ],
+      "category": "Development",
+      "maintainer": "CGQAQ <15936231+CGQAQ@users.noreply.github.com>",
+      "synopsis": "Desktop client for Jujutsu version control",
+      "syncDesktopName": true
+    },
+    "icon": "build/icon.png",
+    "electronDist": "node_modules/electron/dist",
+    "asarUnpack": [
+      "node_modules/node-pty/**/*"
+    ],
+    "npmRebuild": false,
+    "nsis": {
+      "artifactName": "Junction-${version}-Windows-${arch}-Setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "deb": {
+      "fpm": [
+        "--depends=git",
+        "--depends=libgbm1",
+        "--depends=libasound2 | libasound2t64"
+      ]
+    },
+    "rpm": {
+      "fpm": [
+        "--depends=git",
+        "--depends=mesa-libgbm",
+        "--depends=alsa-lib"
+      ]
+    }
+  },
+  "author": "Junction contributors",
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "node-pty": "^1.1.0"
+  },
+  "homepage": "https://github.com/CGQAQ/junction",
+  "desktopName": "junction-jj.desktop"
+}
